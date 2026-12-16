@@ -129,3 +129,33 @@ The major stages are:
 The generated bitstream is programmed onto the PYNQ-Z2 board for hardware execution.
 
 ## 10.8 Hardware Programming and Execution
+
+After successful bitstream generation, the FPGA is programmed with the RV-TMAC hardware design.
+
+The processor executes its instruction sequence from the internal instruction ROM.
+
+The inference process is performed as follows:
+
+1. The processor loads the input features.
+2. The processor starts the TinyML accelerator through MMIO.
+3. The accelerator performs neural network inference.
+4. The processor monitors the completion status.
+5. The processor retrieves the predicted class and output scores.
+
+The hardware execution can be monitored using the board LEDs and internal ILA signals.
+
+## 10.9 Implementation Summary
+
+RV-TMAC demonstrates the implementation of a custom RISC-V processor and TinyML accelerator on the PYNQ-Z2 FPGA platform.
+
+The design uses a 125 MHz clock and integrates its processor, control logic and neural network computation hardware within the Programmable Logic.
+
+The successful bitstream generation and hardware verification demonstrate the feasibility of the proposed FPGA-based TinyML acceleration architecture.
+
+## 10.10 Conclusion
+
+The FPGA implementation provides the hardware foundation for RV-TMAC.
+
+By integrating the RISC-V processor and pipelined MAC-based TinyML accelerator within the FPGA, the design demonstrates a standalone hardware platform for neural network inference.
+
+The implementation results provide the basis for evaluating FPGA resource utilization and timing performance.
