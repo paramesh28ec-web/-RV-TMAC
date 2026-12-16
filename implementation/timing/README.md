@@ -1,24 +1,36 @@
 # Timing Analysis
 
-This directory contains timing analysis reports generated during the FPGA implementation of RV-TMAC.
-
-## Timing Parameters
-
-The design is evaluated using the following timing metrics:
-
-- Worst Negative Slack (WNS)
-- Total Negative Slack (TNS)
-- Worst Hold Slack (WHS)
-- Total Hold Slack (THS)
-- Worst Pulse Width Slack (WPWS)
+This directory contains the timing analysis results for the RV-TMAC (RISC-V Based TinyML Neural Network Inference and MAC Acceleration Engine) implemented on the PYNQ-Z2 FPGA.
 
 ## Clock Configuration
 
-- Target Clock Frequency: 125 MHz
-- Clock Period: 8 ns
+| Parameter | Value |
+|---|---:|
+| Target Clock Frequency | 125 MHz |
+| Clock Period | 8 ns |
+| FPGA Board | PYNQ-Z2 |
+| FPGA Device | XC7Z020-1CLG400 |
 
-## Purpose
+## Timing Summary
 
-Timing analysis is used to evaluate whether the implemented design satisfies its specified clock and timing constraints.
+The following results were obtained from the routed implementation with ILA debugging enabled.
 
-The reports help identify timing violations and assess the timing performance of the FPGA implementation.
+| Timing Metric | Result |
+|---|---:|
+| Worst Negative Slack (WNS) | +0.431 ns |
+| Total Negative Slack (TNS) | 0 ns |
+| Worst Hold Slack (WHS) | +0.047 ns |
+| Total Hold Slack (THS) | 0 ns |
+| Worst Pulse Width Slack (WPWS) | +2.750 ns |
+
+## Timing Analysis
+
+- Positive WNS indicates that the design meets the setup timing requirement.
+- Zero TNS indicates that there are no setup timing violations.
+- Positive WHS indicates that the design meets the hold timing requirement.
+- Zero THS indicates that there are no hold timing violations.
+- Positive WPWS indicates that the pulse-width requirement is satisfied.
+
+The routed design successfully meets the configured timing requirements at 125 MHz.
+
+
