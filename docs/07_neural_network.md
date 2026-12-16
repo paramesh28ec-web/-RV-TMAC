@@ -146,30 +146,30 @@ The output layer uses the pipelined MAC unit to perform the required multiply-ac
 
 The three resulting scores correspond to the three output classes.
 
-7.6 Classification Using Argmax
 
-After the output layer generates three scores, the accelerator performs an argmax operation.
+
+
+## 7.6 Classification Using Argmax
+
+After the output layer generates three scores, the accelerator performs an **argmax operation**.
 
 Argmax selects the index of the largest output score.
 
 The predicted class is calculated as:
 
 $$
-\text{Predicted Class} = \underset{o \in {0,1,2}}{\operatorname{arg,max}} ; Y_o
+\text{Predicted Class} = \underset{o \in \{0,1,2\}}{\operatorname{arg\,max}} \; Y_o
 $$
 
 Where:
-
-$Y_o$ represents the output score of neuron $o$.
-
-$o$ represents the output neuron index.
-
-The possible class indices are 0, 1 and 2.
+- $Y_o$ represents the output score of neuron $o$.
+- $o$ represents the output neuron index.
+- The possible class indices are 0, 1 and 2.
 
 For example, consider the following output scores:
 
 $$
-Y = [-63,;-42,;-124]
+Y = [-63,\;-42,\;-124]
 $$
 
 The largest score is:
@@ -185,6 +185,7 @@ $$
 $$
 
 The predicted class and all three output scores are made available through the accelerator's MMIO registers.
+
 
 ## 7.7 Weight and Bias Storage
 
