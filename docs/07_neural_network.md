@@ -158,7 +158,7 @@ Argmax selects the index of the largest output score.
 The predicted class is calculated as:
 
 $$
-\text{Predicted Class} = \underset{o \in \{0,1,2\}}{\operatorname{arg\,max}} \; Y_o
+\hat{y} = \operatorname*{arg\,max}_{o \in \{0,1,2\}} Y_o
 $$
 
 Where:
