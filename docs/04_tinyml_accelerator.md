@@ -66,68 +66,35 @@ The hidden layer contains four neurons.
 
 Each neuron receives all eight input features and performs a weighted sum.
 
-The mathematical operation for hidden neuron \(j\) is:
+For hidden neuron $j$, the weighted accumulation is:
 
-\[
-H_j = \sum_{i=0}^{7} X_i W^{(1)}_{j,i} + B^{(1)}_j \times 256
-\]
+$$
+S_j = \sum_{i=0}^{7} X_i W^{(1)}_{j,i}
+$$
 
 Where:
 
-- \(X_i\) represents an input feature.
-- \(W^{(1)}_{j,i}\) represents the corresponding hidden-layer weight.
-- \(B^{(1)}_j\) represents the hidden-layer bias.
-- \(H_j\) represents the accumulated result before fixed-point processing.
+- $X_i$ represents input feature $i$.
+- $W^{(1)}_{j,i}$ represents the weight connecting input $i$ to hidden neuron $j$.
+- $S_j$ represents the weighted sum before bias addition.
 
-### Parallel MAC Computation
+The corresponding bias is added:
 
-The eight input features are divided into two groups of four.
+$$
+A_j = S_j + 256B^{(1)}_j
+$$
 
-For each hidden neuron:
+Where $B^{(1)}_j$ represents the bias associated with hidden neuron $j$.
 
-- MAC lane group 1 processes features 0–3.
-- MAC lane group 2 processes features 4–7.
-
-The partial accumulation results are combined with the corresponding bias.
-
-```text
-       Features 0–3          Features 4–7
-            |                     |
-            v                     v
-         MAC 0                 MAC 1
-            |                     |
-            v                     v
-       Partial Sum 0         Partial Sum 1
-            |                     |
-            +----------+----------+
-                       |
-                       v
-                 Sum Combination
-                       |
-                       v
-                  Bias Addition
-                       |
-                       v
-               Fixed-Point Rounding
-                       |
-                       v
-                  ReLU Activation
-                       |
-                       v
-               Hidden-Layer Output
-```
-
-This computation is repeated for all four hidden neurons.
+The accumulated result is passed through fixed-point rounding and saturation.
 
 ## 4.6 Fixed-Point Processing
 
 The accelerator uses fixed-point arithmetic to perform neural network inference using integer-based hardware operations.
 
-After accumulation and bias addition, the result undergoes fixed-point rounding.
+After accumulation and bias addition, the result undergoes signed round-to-nearest, ties-to-even processing.
 
-The implementation uses signed round-to-nearest, ties-to-even rounding.
-
-This is followed by saturation to prevent positive overflow beyond the supported 16-bit output range.
+The rounded result is then saturated to the supported positive 16-bit output range.
 
 The resulting hidden-layer value is passed to the activation function.
 
@@ -137,15 +104,25 @@ The detailed arithmetic implementation is documented in `08_fixed_point_arithmet
 
 The hidden layer uses the Rectified Linear Unit (ReLU) activation function.
 
-The mathematical operation is:
+Its mathematical representation is:
 
-\[
+$$
 ReLU(x) = \max(0,x)
-\]
+$$
 
-Negative values are replaced with zero, while positive values are retained.
+The final hidden-layer activation can be represented as:
 
-This introduces non-linearity into the neural network and produces the hidden activations required by the output layer.
+$$
+H_j = \max(0,R(A_j))
+$$
+
+Where:
+
+- $A_j$ represents the accumulated value before fixed-point processing.
+- $R(A_j)$ represents the rounded and saturated result.
+- $H_j$ represents the final hidden-layer activation.
+
+Negative values are replaced with zero, while non-negative values are retained.
 
 ## 4.8 Output-Layer Computation
 
@@ -153,22 +130,33 @@ The output layer consists of three neurons.
 
 Each output neuron receives the four hidden-layer activations.
 
-The weighted accumulation for output neuron \(k\) is:
+For output neuron $k$, the weighted accumulation is:
 
-\[
-O_k = \sum_{j=0}^{3} H_j W^{(2)}_{k,j} + B^{(2)}_k \times 256
-\]
+$$
+S^{(2)}_k = \sum_{j=0}^{3} H_j W^{(2)}_{k,j}
+$$
 
 Where:
 
-- \(H_j\) represents a hidden-layer activation.
-- \(W^{(2)}_{k,j}\) represents an output-layer weight.
-- \(B^{(2)}_k\) represents the output-layer bias.
-- \(O_k\) represents the output accumulation before fixed-point processing.
+- $H_j$ represents hidden-layer activation $j$.
+- $W^{(2)}_{k,j}$ represents the weight connecting hidden neuron $j$ to output neuron $k$.
+- $S^{(2)}_k$ represents the output-layer weighted sum.
 
-The output computations use the pipelined MAC architecture.
+The corresponding bias is added:
 
-The resulting values are processed using fixed-point rounding and saturation.
+$$
+A^{(2)}_k = S^{(2)}_k + 256B^{(2)}_k
+$$
+
+Where $B^{(2)}_k$ represents the bias of output neuron $k$.
+
+The output is then processed using fixed-point rounding and saturation:
+
+$$
+O_k = R(A^{(2)}_k)
+$$
+
+The three resulting values represent the output scores of the neural network.
 
 ## 4.9 Output Scores and Classification
 
@@ -178,9 +166,9 @@ An argmax operation identifies the index of the neuron with the highest output s
 
 The classification operation is:
 
-\[
-Class = \operatorname{argmax}(O_0,O_1,O_2)
-\]
+$$
+Class = \operatorname{argmax}_{k \in \{0,1,2\}}(O_k)
+$$
 
 The accelerator provides the following results:
 
@@ -201,4 +189,29 @@ The accelerator performs the neural network computation and updates its completi
 
 The processor polls the status register to determine when inference has completed.
 
-After completion, the processor retrieves the predicted class and output scores from the
+After completion, the processor retrieves the predicted class and output scores from the corresponding result registers.
+
+## 4.11 Weight and Bias Storage
+
+The neural network uses predefined weight and bias parameters stored in memory initialization files.
+
+The parameter sets correspond to the two fully connected layers:
+
+- Input-to-hidden weights and biases.
+- Hidden-to-output weights and biases.
+
+The current implementation uses demonstration parameters for functional verification of the accelerator.
+
+Application-specific model accuracy has not been established.
+
+## 4.12 Summary
+
+The TinyML accelerator performs neural network inference using dedicated fixed-point arithmetic hardware.
+
+Its 8-4-3 architecture processes eight input features through four hidden neurons and generates three output scores.
+
+The pipelined MAC engine accelerates the weighted accumulation operations, while fixed-point rounding, saturation and ReLU activation support the neural network computation.
+
+The final output is determined using an argmax classification operation.
+
+The accelerator demonstrates the integration of a compact neural network inference engine with a custom RISC-V processor on an FPGA.
