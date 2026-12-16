@@ -4,7 +4,7 @@ This directory contains the Xilinx Design Constraints (XDC) file used for the RV
 
 ## Files
 
-### `riscv_tinyml_fpga_top.xdc`
+### `pynq_z2.xdc`
 
 Contains the implementation constraints for the FPGA top-level design.
 
