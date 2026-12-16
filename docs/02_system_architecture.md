@@ -174,4 +174,33 @@ The top-level module exposes the following external interfaces:
 
 | Interface | Function |
 |---|---|
-| CLK125MH
+| CLK125MHZ | Main FPGA clock input |
+| BTN | Push-button inputs, including active reset |
+| LED | Status and debugging indicators |
+
+The LED outputs provide visibility into processor activity, system heartbeat, accelerator completion and internal state information.
+
+## 2.9 FPGA Implementation Platform
+
+The complete design is implemented on the PYNQ-Z2 development board.
+
+| Parameter | Specification |
+|---|---|
+| FPGA Device | XC7Z020-1CLG400 |
+| FPGA Family | Zynq-7000 |
+| Design Language | Verilog HDL |
+| Development Environment | Vivado 2024.1 |
+| Operating Frequency | 125 MHz |
+| Debugging Instrument | Integrated Logic Analyzer |
+
+The current RV-TMAC implementation operates entirely within the FPGA Programmable Logic (PL).
+
+The Zynq Processing System (PS) is not integrated into the current design.
+
+## 2.10 Summary
+
+The RV-TMAC architecture demonstrates the integration of a custom multicycle RISC-V processor with a dedicated TinyML neural network accelerator.
+
+The processor manages instruction execution and peripheral communication, while the accelerator performs neural network inference using a pipelined MAC architecture.
+
+The modular hardware hierarchy allows the processor, accelerator, MAC engine and MMIO interfaces to be developed and verified as interconnected subsystems.
