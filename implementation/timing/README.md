@@ -34,3 +34,4 @@ The following results were obtained from the routed implementation with ILA debu
 The routed design successfully meets the configured timing requirements at 125 MHz.
 
 
+<img width="615" height="149" alt="image" src="https://github.com/user-attachments/assets/00d1ef02-9626-4206-a5b8-56aa65eac4c4" />
