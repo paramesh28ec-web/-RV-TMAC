@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1a2236"/></pattern>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf4"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f93ff"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b95ab"/></marker>
+</defs>
+<rect width="2560" height="1440" fill="#0a0e19"/>
+<rect width="2560" height="1440" fill="url(#g)"/>
+<rect x="20" y="20" width="2520" height="1400" fill="none" stroke="#5b667d" stroke-width="1.5"/>
+<text x="60" y="70" font-size="34" fill="#e8ecf4" text-anchor="start" font-weight="bold">RV-TMAC  |  RISC-V MULTICYCLE CPU  (riscv_cpu)</text>
+<text x="60" y="104" font-size="18" fill="#8b95ab" text-anchor="start" font-weight="normal">Source: riscv_cpu.v, instruction_decoder.v, register_file.v, alu.v, instruction_rom.v  |  RV32I subset, one FSM state active at a time - NOT a pipeline: columns show which hardware each state uses</text>
+<text x="330.0" y="138" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">FETCH</text>
+<text x="895.0" y="138" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">DECODE</text>
+<path d="M600,124 L600,1000" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="1510.0" y="138" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">EXECUTE</text>
+<path d="M1190,124 L1190,1000" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="2030.0" y="138" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MEMORY</text>
+<path d="M1830,124 L1830,1000" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="2365.0" y="138" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">WRITEBACK</text>
+<path d="M2230,124 L2230,1000" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<path d="M60,148 L2500,148" stroke="#5b667d" stroke-width="1.2"/>
+<rect x="245" y="205" width="170" height="58" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="330.0" y="233" font-size="17" fill="#e8ecf4" text-anchor="middle" font-weight="bold">FETCH</text>
+<text x="330.0" y="252" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">state = 0</text>
+<text x="200" y="296" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">instruction_pc &lt;= PC</text>
+<text x="200" y="314" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">IR &lt;= instruction_from_rom</text>
+<text x="200" y="332" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">PC &lt;= PC + 4</text>
+<rect x="810" y="205" width="170" height="58" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="895.0" y="233" font-size="17" fill="#e8ecf4" text-anchor="middle" font-weight="bold">DECODE</text>
+<text x="895.0" y="252" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">state = 1</text>
+<text x="765" y="296" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">A &lt;= reg_data1 ; B &lt;= reg_data2</text>
+<text x="765" y="314" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">alu_control_reg, alu_src_reg,</text>
+<text x="765" y="332" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">pc_to_alu_reg, immediate_reg &lt;= decoder</text>
+<rect x="1425" y="205" width="170" height="58" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="1510.0" y="233" font-size="17" fill="#e8ecf4" text-anchor="middle" font-weight="bold">EXECUTE</text>
+<text x="1510.0" y="252" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">state = 2</text>
+<text x="1380" y="296" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">ALUOut &lt;= result (see select)</text>
+<text x="1380" y="314" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">branch_taken: PC &lt;= branch_target</text>
+<text x="1380" y="332" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">JAL: PC &lt;= jump_target ; branch: done&lt;=1</text>
+<rect x="1945" y="205" width="170" height="58" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="2030.0" y="233" font-size="17" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MEMORY</text>
+<text x="2030.0" y="252" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">state = 3</text>
+<text x="1900" y="296" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">LW: MDR &lt;= MMIO / data_mem</text>
+<text x="1900" y="314" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">SW: data_mem &lt;= B (non-MMIO)</text>
+<text x="1900" y="332" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">SW: done &lt;= 1</text>
+<rect x="2280" y="205" width="170" height="58" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="2365.0" y="233" font-size="17" fill="#e8ecf4" text-anchor="middle" font-weight="bold">WRITEBACK</text>
+<text x="2365.0" y="252" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">state = 4</text>
+<text x="2250" y="296" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">rf_write: regfile &lt;= wb_mux</text>
+<text x="2250" y="314" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">x1..x3_debug &lt;= wb data</text>
+<text x="2250" y="332" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">done &lt;= 1</text>
+<path d="M415,234 L810,234" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M980,234 L1425,234" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M1595,234 L1945,234" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1770" y="226" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">LW / SW</text>
+<path d="M2115,234 L2280,234" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="2198" y="226" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">LW</text>
+<path d="M1560,263 L1560,272 L2320,272 L2320,263" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1780" y="284" font-size="11" fill="#6f93ff" text-anchor="middle" font-weight="normal">reg_write, not LW/SW</text>
+<path d="M2365,205 L2365,174 L330,174 L330,205" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1350" y="168" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">-&gt; FETCH  (every instruction ends here)</text>
+<rect x="60" y="355" width="540" height="34" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="70" y="377" font-size="11" fill="#6f93ff" text-anchor="start" font-weight="normal">EXECUTE: -&gt; MEMORY if LW/SW ; -&gt; WB if reg_write ; else -&gt; FETCH</text>
+<rect x="600" y="355" width="590" height="34" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="610" y="377" font-size="11" fill="#6f93ff" text-anchor="start" font-weight="normal">DECODE -&gt; FETCH if illegal (no EXECUTE)  |  MEMORY -&gt; FETCH after SW</text>
+<text x="1210" y="377" font-size="11" fill="#6f93ff" text-anchor="start" font-weight="normal">opcode = IR[6:0] : FSM compares opcode directly (LW 0000011, SW 0100011, BRANCH 1100011)</text>
+<polygon points="68,500 112,521.6 112,598.4 68,620" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="74" y="535.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">+4</text>
+<text x="74" y="595.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">tgt</text>
+<text x="90" y="646" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">PC next</text>
+<rect x="150" y="520" width="140" height="90" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="220.0" y="548" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">PC</text>
+<text x="220.0" y="568" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg [31:0]</text>
+<path d="M211.0,610 L220.0,599 L229.0,610" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M112,560 L150,560" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="150" y="700" width="100" height="50" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="200.0" y="728" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">+ 4</text>
+<path d="M200,610 L200,700" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M150,725 L52,725 L52,530 L68,530" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="100" y="718" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">PC+4</text>
+<path d="M40,990 L40,590 L68,590" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="44" y="980" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal" transform="rotate(-90 44 980)">pc_target</text>
+<text x="58" y="664" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">sel: branch_taken|JAL</text>
+<rect x="340" y="510" width="230" height="150" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="455.0" y="538" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">instruction_rom</text>
+<text x="455.0" y="558" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">rom_inst</text>
+<text x="352" y="576" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">case(address) -&gt; 32b</text>
+<text x="352" y="593" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">27 words (0x00..0x68)</text>
+<text x="352" y="610" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">default: NOP 0x00000013</text>
+<path d="M290,565 L340,565" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="315" y="557" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">address=PC</text>
+<circle cx="315" cy="565" r="4" fill="#e8ecf4"/>
+<path d="M315,565 L315,860 L290,860" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="150" y="820" width="140" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="220.0" y="848" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold">instruction_pc</text>
+<text x="220.0" y="866" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg [31:0]</text>
+<path d="M211.0,900 L220.0,889 L229.0,900" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M455,660 L455,790" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="465" y="735" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">instruction_from_rom[31:0]</text>
+<rect x="340" y="790" width="230" height="100" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="455.0" y="818" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">IR</text>
+<text x="455.0" y="838" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg [32:0]  (33-bit decl.)</text>
+<text x="352" y="856" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">decoder sees IR[31:0]</text>
+<path d="M446.0,890 L455.0,879 L464.0,890" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="455" y="912" font-size="12" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: state==FETCH</text>
+<path d="M455,905 L455,892" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<rect x="650" y="470" width="250" height="400" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="775.0" y="498" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">instruction_decoder</text>
+<text x="775.0" y="518" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">decoder_inst  (combinational)</text>
+<text x="662" y="540" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">in : IR[31:0]</text>
+<text x="662" y="558" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal"></text>
+<text x="662" y="576" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">opcode = IR[6:0]</text>
+<text x="662" y="594" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">funct3 = IR[14:12]</text>
+<text x="662" y="612" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">funct7 = IR[31:25]</text>
+<text x="662" y="630" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal"></text>
+<text x="662" y="648" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">R, I-arith, LW, SW,</text>
+<text x="662" y="666" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">BEQ/BNE/BLT/BGE/</text>
+<text x="662" y="684" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">BLTU/BGEU, JAL,</text>
+<text x="662" y="702" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">LUI, AUIPC</text>
+<text x="662" y="720" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">else: illegal=1</text>
+<text x="662" y="738" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">(illegal masks side-effects)</text>
+<path d="M570,840 L650,840" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="610" y="832" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">IR[31:0]</text>
+<rect x="960" y="470" width="200" height="230" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1060.0" y="498" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">register_file</text>
+<text x="1060.0" y="518" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">rf_inst</text>
+<text x="972" y="536" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">32 x 32b, x0 = 0</text>
+<text x="972" y="553" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">2 async read ports</text>
+<text x="972" y="570" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">sync write, sync reset</text>
+<path d="M900,510 L960,510" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="930" y="502" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">rs1</text>
+<path d="M900,560 L960,560" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="930" y="552" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">rs2</text>
+<path d="M900,610 L960,610" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="930" y="602" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">rd</text>
+<path d="M900,740 L1190,740" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1045" y="732" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">immediate[31:0]</text>
+<path d="M900,790 L1190,790" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1045" y="782" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">alu_control[3:0], alu_src, pc_to_alu</text>
+<path d="M1160,510 L1190,510" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1175" y="498" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">read_data1</text>
+<path d="M1160,580 L1190,580" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1175" y="568" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">read_data2</text>
+<rect x="1190" y="470" width="50" height="410" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<path d="M1207.0,880 L1215.0,870 L1223.0,880" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="1221.0" y="675.0" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold" transform="rotate(-90 1221.0 675.0)">DECODE REGS</text>
+<text x="1205.0" y="675.0" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal" transform="rotate(-90 1205.0 675.0)">A B imm alu_ctl src pc2alu</text>
+<text x="1186" y="466" font-size="11" fill="#6f93ff" text-anchor="end" font-weight="normal">en: state==DECODE</text>
+<path d="M1060,800 L1060,840" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M1010,700 L1010,760" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M1060,910 L1060,702" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1072" y="890" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">write_data</text>
+<text x="1075" y="915" font-size="11" fill="#6f93ff" text-anchor="start" font-weight="normal">rf_write = (state==WB) &amp; reg_write &amp; !illegal</text>
+<path d="M775,870 L775,930" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="775" y="948" font-size="11" fill="#6f93ff" text-anchor="middle" font-weight="normal">reg_write, branch, branch_type,</text>
+<text x="775" y="962" font-size="11" fill="#6f93ff" text-anchor="middle" font-weight="normal">wb_sel, illegal  (-&gt; FSM / rf_write /</text>
+<text x="775" y="976" font-size="11" fill="#6f93ff" text-anchor="middle" font-weight="normal">branch logic / wb mux)</text>
+<polygon points="1320,600 1366,616.2 1366,673.8 1320,690" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1326" y="627.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">A</text>
+<text x="1326" y="672.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">pc</text>
+<polygon points="1320,720 1366,736.2 1366,793.8 1320,810" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1326" y="747.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">B</text>
+<text x="1326" y="792.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">imm</text>
+<path d="M1240,510 L1290,510 L1290,630 L1320,630" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1262" y="502" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">A</text>
+<circle cx="1290" cy="510" r="4" fill="#e8ecf4"/>
+<path d="M1240,580 L1275,580 L1275,750 L1320,750" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1255" y="572" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">B</text>
+<circle cx="1275" cy="580" r="4" fill="#e8ecf4"/>
+<path d="M1240,740 L1255,740 L1255,790 L1320,790" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1305,960 L1305,660 L1320,660" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1362" y="590" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">sel: pc_to_alu_reg</text>
+<text x="1362" y="836" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">sel: alu_src_reg</text>
+<rect x="1440" y="590" width="170" height="220" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1525.0" y="618" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">ALU</text>
+<text x="1525.0" y="638" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">alu_inst</text>
+<text x="1452" y="655" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">ADD SUB AND OR XOR</text>
+<text x="1452" y="671" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">SLT SLTU SLL SRL SRA</text>
+<text x="1452" y="687" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">zero: unused</text>
+<path d="M1366,635 L1440,635" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1403" y="627" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">alu_a</text>
+<path d="M1366,765 L1440,765" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1403" y="757" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">alu_b</text>
+<path d="M1525,560 L1525,589" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1525" y="552" font-size="11" fill="#6f93ff" text-anchor="middle" font-weight="normal">alu_control_reg[3:0]</text>
+<rect x="1440" y="450" width="360" height="80" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1620.0" y="478" font-size="15" fill="#e8ecf4" text-anchor="middle" font-weight="bold">BRANCH CONDITION</text>
+<text x="1452" y="495" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">A vs B by branch_type (EQ NE LT GE LTU GEU)</text>
+<text x="1452" y="511" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">branch_taken = branch &amp; cond &amp; !illegal</text>
+<path d="M1290,510 L1290,490 L1440,490" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1275,580 L1275,508 L1440,508" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1620" y="548" font-size="11" fill="#6f93ff" text-anchor="start" font-weight="normal">branch_taken -&gt; PC mux</text>
+<path d="M1275,470 L1440,470" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="1380" y="850" width="230" height="40" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1495.0" y="878" font-size="13" fill="#e8ecf4" text-anchor="middle" font-weight="bold">A + immediate_reg</text>
+<rect x="1380" y="905" width="230" height="40" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1495.0" y="933" font-size="12" fill="#e8ecf4" text-anchor="middle" font-weight="bold">instruction_pc + immediate_reg</text>
+<text x="1190" y="874" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">LW/SW address</text>
+<text x="1190" y="929" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">AUIPC, branch/jump target</text>
+<path d="M1665,925 L1665,985 L40,985" fill="none" stroke="#e8ecf4" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="1665" cy="925" r="4" fill="#e8ecf4"/>
+<polygon points="1690,600 1734,632.4 1734,747.6 1690,780" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1696" y="627.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">alu</text>
+<text x="1696" y="672.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">A+i</text>
+<text x="1696" y="717.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">pc+i</text>
+<text x="1696" y="762.5" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">imm</text>
+<path d="M1610,622 L1690,622" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1650" y="614" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">alu_result</text>
+<path d="M1610,870 L1640,870 L1640,667 L1690,667" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1610,925 L1665,925 L1665,712 L1690,712" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1665,757 L1690,757" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1660" y="750" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">imm_reg</text>
+<text x="1712" y="810" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">sel by opcode: LUI imm,</text>
+<text x="1712" y="824" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">AUIPC pc+i, LW/SW A+i,</text>
+<text x="1712" y="838" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal">else ALU</text>
+<rect x="1770" y="470" width="50" height="410" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<path d="M1787.0,880 L1795.0,870 L1803.0,880" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="1801.0" y="675.0" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold" transform="rotate(-90 1801.0 675.0)">ALUOut</text>
+<text x="1785.0" y="675.0" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal" transform="rotate(-90 1785.0 675.0)">reg [31:0]  (en: state==EXECUTE)</text>
+<path d="M1734,690 L1770,690" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1820,640 L1850,640" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1850,500 L1850,1030" fill="none" stroke="#e8ecf4" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="1850" cy="640" r="4" fill="#e8ecf4"/>
+<text x="1858" y="925" font-size="10" fill="#e8ecf4" text-anchor="start" font-weight="normal"></text>
+<rect x="1920" y="470" width="270" height="120" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2055.0" y="498" font-size="15" fill="#e8ecf4" text-anchor="middle" font-weight="bold">ADDRESS DECODE</text>
+<text x="1932" y="515" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">MAC   : 0x1000 &lt;= ALUOut &lt;= 0x101C</text>
+<text x="1932" y="532" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">TinyML: 0x2000 &lt;= ALUOut &lt;= 0x2034</text>
+<text x="1932" y="549" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">else  : data_mem</text>
+<path d="M1850,520 L1920,520" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1885" y="512" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">ALUOut</text>
+<rect x="1920" y="610" width="270" height="120" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2055.0" y="638" font-size="15" fill="#e8ecf4" text-anchor="middle" font-weight="bold">data_mem [0:255]</text>
+<text x="2055.0" y="655" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">256 x 32b, init 0</text>
+<text x="1932" y="673" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">index = ALUOut[9:2]</text>
+<text x="1932" y="690" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">SW (non-MMIO): write B</text>
+<text x="1932" y="707" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">LW: async read</text>
+<path d="M1850,670 L1920,670" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1885" y="662" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">addr</text>
+<path d="M1862,940 L1862,700 L1920,700" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1935" y="756" font-size="10" fill="#8b95ab" text-anchor="start" font-weight="normal">write_data = B</text>
+<path d="M1862,940 L1862,1048" fill="none" stroke="#e8ecf4" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M1275,580 L1275,940 L1862,940" fill="none" stroke="#e8ecf4" stroke-width="1.7" stroke-linejoin="round"/>
+<circle cx="1862" cy="940" r="4" fill="#e8ecf4"/>
+<polygon points="2040,770 2084,791.6 2084,868.4 2040,890" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2046" y="795.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">mac</text>
+<text x="2046" y="835.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">tiny</text>
+<text x="2046" y="875.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">ram</text>
+<text x="2062" y="910" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">LW read mux</text>
+<path d="M1990,730 L1990,870 L2040,870" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M2084,830 L2110,830" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="2110" y="740" width="50" height="160" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<path d="M2127.0,900 L2135.0,890 L2143.0,900" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="2141.0" y="820.0" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold" transform="rotate(-90 2141.0 820.0)">MDR</text>
+<text x="2125.0" y="820.0" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal" transform="rotate(-90 2125.0 820.0)">reg [31:0]</text>
+<text x="2135" y="722" font-size="10" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: MEMORY &amp; LW</text>
+<path d="M2062,940 L2062,893" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="2062" y="957" font-size="10" fill="#6f93ff" text-anchor="middle" font-weight="normal">mac_read_data /</text>
+<text x="2062" y="970" font-size="10" fill="#6f93ff" text-anchor="middle" font-weight="normal">tinyml_read_data (from peripherals)</text>
+<path d="M2200,590 L2210,590 L2210,1018" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="2204" y="606" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal"></text>
+<path d="M2190,530 L2210,530" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="2216" y="580" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal" transform="rotate(-90 2216 580)">strobes</text>
+<polygon points="2290,740 2340,776.0 2340,904.0 2290,940" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2296" y="770.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">ALUOut</text>
+<text x="2296" y="820.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">MDR</text>
+<text x="2296" y="870.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">pc+4</text>
+<text x="2296" y="920.0" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">imm</text>
+<text x="2315.0" y="956" font-size="12" fill="#6f93ff" text-anchor="middle" font-weight="normal">wb_sel</text>
+<path d="M2160,820 L2290,820" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1850,915 L2265,915 L2265,780 L2290,780" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<circle cx="1850" cy="915" r="4" fill="#e8ecf4"/>
+<path d="M2160,820 L2290,820" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="2180" y="945" width="90" height="36" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2225.0" y="973" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="bold">+ 4</text>
+<path d="M220,900 L220,960 L2180,960" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M2270,962 L2282,962 L2282,860 L2290,860" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="2290" y="905" font-size="10" fill="#6f93ff" text-anchor="start" font-weight="normal"></text>
+<path d="M2278,900 L2290,900" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="2205" y="898" font-size="10" fill="#8b95ab" text-anchor="end" font-weight="normal">imm</text>
+<path d="M2340,840 L2380,840" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<circle cx="2358" cy="840" r="4" fill="#e8ecf4"/>
+<rect x="2380" y="790" width="110" height="100" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2435.0" y="818" font-size="15" fill="#e8ecf4" text-anchor="middle" font-weight="bold">x1..x3</text>
+<text x="2435.0" y="835" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">_debug</text>
+<text x="2392" y="853" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">reg [31:0] x3</text>
+<path d="M2426.0,890 L2435.0,879 L2444.0,890" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M2358,840 L2358,1005 L1060,1005 L1060,910" fill="none" stroke="#e8ecf4" stroke-width="1.7" stroke-linejoin="round"/>
+<text x="1700" y="1000" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">writeback_data[31:0]  (-&gt; register_file.write_data)</text>
+<rect x="2240" y="470" width="260" height="230" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="2254" y="496" font-size="14" fill="#e8ecf4" text-anchor="start" font-weight="bold">CPU OUTPUTS</text>
+<text x="2254" y="522" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">pc_debug[31:0]   = PC</text>
+<text x="2254" y="544" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">instruction_debug = IR</text>
+<text x="2254" y="566" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">state_debug[2:0] = state</text>
+<text x="2254" y="588" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">done  (1-cycle strobe)</text>
+<text x="2254" y="610" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">x1/x2/x3_debug[31:0]</text>
+<text x="2254" y="632" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">(written in WRITEBACK)</text>
+<text x="2254" y="654" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">input: clk, reset</text>
+<rect x="1300" y="1022" width="1200" height="380" fill="none" stroke="#5b667d" stroke-width="1.6" stroke-dasharray="14 7" rx="6"/>
+<text x="1314" y="1046" font-size="16" fill="#8b95ab" text-anchor="start" font-weight="bold">MEMORY-MAPPED PERIPHERALS  (instantiated inside riscv_cpu)</text>
+<text x="1862" y="1040" font-size="10" fill="#8b95ab" text-anchor="start" font-weight="normal">address</text>
+<path d="M1850,1030 L1450,1030 L1450,1075" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1850,1030 L2330,1030 L2330,1075" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1862,1048 L1500,1048 L1500,1075" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1862,1048 L2380,1048 L2380,1075" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<circle cx="1850" cy="1030" r="4" fill="#e8ecf4"/>
+<circle cx="1862" cy="1048" r="4" fill="#e8ecf4"/>
+<path d="M2210,1018 L1400,1018 L1400,1075" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M2210,1018 L2280,1018 L2280,1075" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<circle cx="2210" cy="1018" r="4" fill="#e8ecf4"/>
+<text x="1290" y="1016" font-size="10" fill="#6f93ff" text-anchor="end" font-weight="normal">mem_read / mem_write</text>
+<rect x="1320" y="1075" width="520" height="310" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1580.0" y="1103" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">mac_mmio</text>
+<text x="1580.0" y="1123" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">mac_interface</text>
+<text x="1334" y="1140" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x1000..0x100C operand0..3 : A=[15:0] B=[31:16]</text>
+<text x="1334" y="1157" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x1010 CONTROL  bit0 = start (ignored if busy)</text>
+<text x="1334" y="1174" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x1014 STATUS   {done_sticky, busy}</text>
+<text x="1334" y="1191" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x1018 RESULT_L [31:0]   0x101C RESULT_H [7:0]</text>
+<rect x="1334" y="1225" width="490" height="56" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1579.0" y="1253" font-size="12" fill="#e8ecf4" text-anchor="middle" font-weight="bold">operand0..3 regs, start_pulse, done_sticky</text>
+<path d="M1580,1281 L1580,1305" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="1334" y="1305" width="490" height="66" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1579.0" y="1333" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="bold">mac_pipelined  (mac_inst)</text>
+<text x="1579.0" y="1349" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">4-lane MAC, 3-stage  -&gt; mac_pipeline.png</text>
+<path d="M1450,1385 L1450,1400" fill="none" stroke="#8b95ab" stroke-width="1.4" stroke-dasharray="3 5" stroke-linejoin="round"/>
+<path d="M1840,1100 L1870,1100 L1870,1030" fill="none" stroke="#8b95ab" stroke-width="1.4" stroke-dasharray="3 5" stroke-linejoin="round"/>
+<path d="M1840,1100 L1870,1100" fill="none" stroke="#e8ecf4" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="1930" y="1075" width="560" height="310" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2210.0" y="1103" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">tinyml_mmio</text>
+<text x="2210.0" y="1123" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">tinyml_interface</text>
+<text x="1944" y="1140" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x2000..0x201C feature0..7 (16b in [15:0])</text>
+<text x="1944" y="1157" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x2020 CONTROL bit0 = start (ignored if busy)</text>
+<text x="1944" y="1174" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x2024 STATUS {done_sticky, busy}</text>
+<text x="1944" y="1191" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">0x2028 CLASS   0x202C/2030/2034 SCORE0..2</text>
+<rect x="1944" y="1225" width="530" height="56" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2209.0" y="1253" font-size="12" fill="#e8ecf4" text-anchor="middle" font-weight="bold">feature_reg[0..7], start_pulse, done_sticky</text>
+<path d="M2210,1281 L2210,1305" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="2300" y="1298" font-size="10" fill="#8b95ab" text-anchor="middle" font-weight="normal">features[127:0]</text>
+<rect x="1944" y="1305" width="530" height="66" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="2209.0" y="1333" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="bold">tinyml_accelerator  (inference_inst)</text>
+<text x="2209.0" y="1349" font-size="11" fill="#8b95ab" text-anchor="middle" font-weight="normal">8-4-3 network, owns its own mac_pipelined -&gt; tinyml_accelerator.png</text>
+<text x="1300" y="1418" font-size="11" fill="#8b95ab" text-anchor="start" font-weight="normal">status wires mac_busy/mac_done/tinyml_busy/tinyml_done are declared in riscv_cpu but not consumed; CPU polls STATUS via LW</text>
+<text x="1910" y="1018" font-size="10" fill="#e8ecf4" text-anchor="start" font-weight="normal"></text>
+<rect x="60" y="1022" width="600" height="250" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="76" y="1048" font-size="14" fill="#e8ecf4" text-anchor="start" font-weight="bold">STATES VISITED PER INSTRUCTION (static read of RTL)</text>
+<text x="76" y="1078" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">R-type / I-arith / LUI / AUIPC / JAL : F D E W   (4 cycles)</text>
+<text x="76" y="1098" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">LW  : F D E M W   (5 cycles)</text>
+<text x="76" y="1118" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">SW  : F D E M     (4 cycles)</text>
+<text x="76" y="1138" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">Branch (BEQ..BGEU): F D E  (3 cycles)</text>
+<text x="76" y="1158" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">Illegal opcode    : F D    (2 cycles)</text>
+<text x="76" y="1178" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal"></text>
+<text x="76" y="1198" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">ROM program: writes features -1..-8 to 0x2000.., 1 to</text>
+<text x="76" y="1218" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">CONTROL 0x2020, polls STATUS 0x2024 (LW/ANDI 2/BEQ),</text>
+<text x="76" y="1238" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">reads CLASS 0x2028, SCORE0..2, then JAL x0,0 (halt).</text>
+<rect x="680" y="1022" width="600" height="250" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="696" y="1048" font-size="14" fill="#e8ecf4" text-anchor="start" font-weight="bold">RTL OBSERVATIONS</text>
+<text x="696" y="1078" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- IR is declared [32:0]; decoder port is 32b</text>
+<text x="696" y="1097" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- Decoder mem_read/mem_write/jump outputs are not used;</text>
+<text x="696" y="1116" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">  FSM and MMIO strobes decode opcode directly</text>
+<text x="696" y="1135" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- LW/SW address uses a dedicated A+imm adder, not the ALU</text>
+<text x="696" y="1154" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- ALU zero output unused; no JALR, only LW/SW (no LB/LH/SB/SH)</text>
+<text x="696" y="1173" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- data_mem index = ALUOut[9:2] (1 KB, aliases above that)</text>
+<text x="696" y="1192" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- PC is already PC+4 in EXECUTE; targets use instruction_pc</text>
+<text x="696" y="1211" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- tinyml_mmio uses async reset; other blocks sync reset</text>
+<text x="696" y="1230" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">- Top level uses only pc_debug, state_debug[0], done</text>
+<rect x="60" y="1290" width="520" height="118" fill="#0a0e19" stroke="#5b667d" stroke-width="1.2"/>
+<text x="74" y="1314" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="bold">LEGEND</text>
+<path d="M74,1338 L140,1338" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)"/>
+<text x="152" y="1343" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">data path</text>
+<path d="M74,1362 L140,1362" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)"/>
+<text x="152" y="1367" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">multi-bit bus / MMIO bus</text>
+<path d="M74,1386 L140,1386" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)"/>
+<text x="152" y="1391" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">control / status signal</text>
+<path d="M360,1338 L426,1338" stroke="#8b95ab" stroke-width="1.4" stroke-dasharray="3 5" marker-end="url(#ag)"/>
+<text x="438" y="1343" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">clk / reset / unused</text>
+<path d="M360,1362 L376,1362 M372,1370 L380,1354" stroke="#e8ecf4" stroke-width="1.5" fill="none"/>
+<text x="438" y="1367" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">[n:0] = bus width</text>
+<path d="M360,1387 L369,1376 L378,1387" stroke="#e8ecf4" stroke-width="1.5" fill="none"/>
+<text x="438" y="1391" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">clocked register</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphYTkyYWY1MC1mYWJhLTQxODAtOTc1Ni01YjM0NDQ3NWJhYTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPrao8ZghooATmylJ6YzReAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmOGUyNDk1OS04MDVkLTQxNDEtYTU2ZS1lMTNmODBiMWUyZjRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo87MC/+ZFpF+adR13D1l+ZAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglvzxjiWDbcYs9HKUlG+WvYt1C2unHHm8L3Hu7Z+oH6+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGGnzaXjDfVoHVqhHlWHjzgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID18CnEtaRUb9BWenvt9W8PftJccgbprUxnMaHpVF9VaZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GbL3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmFhOTJhZjUwLWZhYmEtNDE4MC05NzU2LTViMzQ0NDc1YmFhMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjMjA2YjFiLTA3YjUtNGY3My04ZGQwLTQwZTM5YTUxZGEwYnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCW/PGOJYNtxiz0cpSUb5a9i3ULa6ccebwvce7tn6gfr6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4a7XM58n70OOb00ZT7ocqBkdWFIiE8m451NO92VoaG2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggYKrOVa+mdEA8OU467ANOAFrOYav2CGpIWm9eVBuKD7N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIjhPcB7gLWjzlCGtoBbsYjZOqFEKMP9Ny1JBpdX0mx7v6LgsLu680/s4DRcyGJlBtP6nNP1QIBhAEhxuQau19g=</c2pa:manifest></metadata></svg>

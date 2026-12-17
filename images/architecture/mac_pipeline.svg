@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#1a2236"/></pattern>
+<marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8ecf4"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6f93ff"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b95ab"/></marker>
+</defs>
+<rect width="2560" height="1440" fill="#0a0e19"/>
+<rect width="2560" height="1440" fill="url(#g)"/>
+<rect x="20" y="20" width="2520" height="1400" fill="none" stroke="#5b667d" stroke-width="1.5"/>
+<text x="60" y="70" font-size="34" fill="#e8ecf4" text-anchor="start" font-weight="bold">RV-TMAC  |  FOUR-LANE PIPELINED MAC  (mac_pipelined)</text>
+<text x="60" y="104" font-size="18" fill="#8b95ab" text-anchor="start" font-weight="normal">Source: mac_pipelined.v  |  DATA_WIDTH = 16, ACC_WIDTH = 40  |  3 register stages + done flag  |  instantiated in mac_mmio and in tinyml_accelerator</text>
+<text x="230.0" y="150" font-size="17" fill="#8b95ab" text-anchor="middle" font-weight="bold">OPERANDS</text>
+<path d="M60,162 L400,162" stroke="#5b667d" stroke-width="1.2"/>
+<text x="680.0" y="150" font-size="17" fill="#8b95ab" text-anchor="middle" font-weight="bold">STAGE 1 : MULTIPLY</text>
+<path d="M400,162 L960,162" stroke="#5b667d" stroke-width="1.2"/>
+<path d="M400,130 L400,1010" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="1240.0" y="150" font-size="17" fill="#8b95ab" text-anchor="middle" font-weight="bold">STAGE 2 : PAIRWISE ADD</text>
+<path d="M960,162 L1520,162" stroke="#5b667d" stroke-width="1.2"/>
+<path d="M960,130 L960,1010" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="1810.0" y="150" font-size="17" fill="#8b95ab" text-anchor="middle" font-weight="bold">STAGE 3 : FINAL ADD</text>
+<path d="M1520,162 L2100,162" stroke="#5b667d" stroke-width="1.2"/>
+<path d="M1520,130 L1520,1010" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<text x="2300.0" y="150" font-size="17" fill="#8b95ab" text-anchor="middle" font-weight="bold">OUTPUTS</text>
+<path d="M2100,162 L2500,162" stroke="#5b667d" stroke-width="1.2"/>
+<path d="M2100,130 L2100,1010" stroke="#5b667d" stroke-width="1" stroke-dasharray="4 8"/>
+<polygon points="80,340 266,340 280,353.0 266,366 80,366" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="358.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">A0  signed [15:0]</text>
+<polygon points="80,394 266,394 280,407.0 266,420 80,420" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="412.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">B0  signed [15:0]</text>
+<path d="M280,353 L440,353" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M280,407 L440,407" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M356,360 L364,346" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="345" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<path d="M356,414 L364,400" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="399" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<rect x="440" y="330" width="200" height="100" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="540.0" y="358" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MULT 0</text>
+<text x="540.0" y="378" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">A0 x B0</text>
+<text x="452" y="397" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">16x16 signed</text>
+<text x="452" y="415" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">combinational</text>
+<path d="M640,380 L730,380" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="685" y="372" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">32</text>
+<rect x="730" y="340" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="825.0" y="368" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">product0</text>
+<text x="825.0" y="388" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [31:0]</text>
+<path d="M816.0,420 L825.0,409 L834.0,420" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="825" y="326" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: start</text>
+<path d="M825,330 L825,339" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<polygon points="80,520 266,520 280,533.0 266,546 80,546" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="538.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">A1  signed [15:0]</text>
+<polygon points="80,574 266,574 280,587.0 266,600 80,600" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="592.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">B1  signed [15:0]</text>
+<path d="M280,533 L440,533" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M280,587 L440,587" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M356,540 L364,526" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="525" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<path d="M356,594 L364,580" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="579" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<rect x="440" y="510" width="200" height="100" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="540.0" y="538" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MULT 1</text>
+<text x="540.0" y="558" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">A1 x B1</text>
+<text x="452" y="577" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">16x16 signed</text>
+<text x="452" y="595" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">combinational</text>
+<path d="M640,560 L730,560" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="685" y="552" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">32</text>
+<rect x="730" y="520" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="825.0" y="548" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">product1</text>
+<text x="825.0" y="568" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [31:0]</text>
+<path d="M816.0,600 L825.0,589 L834.0,600" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="825" y="506" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: start</text>
+<path d="M825,510 L825,519" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<polygon points="80,700 266,700 280,713.0 266,726 80,726" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="718.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">A2  signed [15:0]</text>
+<polygon points="80,754 266,754 280,767.0 266,780 80,780" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="772.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">B2  signed [15:0]</text>
+<path d="M280,713 L440,713" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M280,767 L440,767" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M356,720 L364,706" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="705" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<path d="M356,774 L364,760" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="759" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<rect x="440" y="690" width="200" height="100" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="540.0" y="718" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MULT 2</text>
+<text x="540.0" y="738" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">A2 x B2</text>
+<text x="452" y="757" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">16x16 signed</text>
+<text x="452" y="775" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">combinational</text>
+<path d="M640,740 L730,740" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="685" y="732" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">32</text>
+<rect x="730" y="700" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="825.0" y="728" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">product2</text>
+<text x="825.0" y="748" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [31:0]</text>
+<path d="M816.0,780 L825.0,769 L834.0,780" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="825" y="686" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: start</text>
+<path d="M825,690 L825,699" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<polygon points="80,880 266,880 280,893.0 266,906 80,906" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="898.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">A3  signed [15:0]</text>
+<polygon points="80,934 266,934 280,947.0 266,960 80,960" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="952.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">B3  signed [15:0]</text>
+<path d="M280,893 L440,893" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M280,947 L440,947" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M356,900 L364,886" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="885" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<path d="M356,954 L364,940" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="368" y="939" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">16</text>
+<rect x="440" y="870" width="200" height="100" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="540.0" y="898" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">MULT 3</text>
+<text x="540.0" y="918" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">A3 x B3</text>
+<text x="452" y="937" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">16x16 signed</text>
+<text x="452" y="955" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">combinational</text>
+<path d="M640,920 L730,920" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="685" y="912" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">32</text>
+<rect x="730" y="880" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="825.0" y="908" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">product3</text>
+<text x="825.0" y="928" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [31:0]</text>
+<path d="M816.0,960 L825.0,949 L834.0,960" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="825" y="866" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: start</text>
+<path d="M825,870 L825,879" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M920,380 L975,380 L975,445 L1030,445" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M920,560 L975,560 L975,495 L1030,495" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="1030" y="415" width="190" height="110" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1125.0" y="443" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">ADD 0</text>
+<text x="1125.0" y="463" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">product0 + product1</text>
+<text x="1042" y="482" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">33-bit result</text>
+<path d="M1220,470 L1320,470" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1270" y="462" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">33</text>
+<rect x="1320" y="430" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1415.0" y="458" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">sum0</text>
+<text x="1415.0" y="478" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [32:0]</text>
+<path d="M1406.0,510 L1415.0,499 L1424.0,510" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="1415" y="416" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: valid_stage1</text>
+<path d="M1415,420 L1415,429" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M920,740 L975,740 L975,805 L1030,805" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M920,920 L975,920 L975,855 L1030,855" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="1030" y="775" width="190" height="110" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1125.0" y="803" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">ADD 1</text>
+<text x="1125.0" y="823" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">product2 + product3</text>
+<text x="1042" y="842" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">33-bit result</text>
+<path d="M1220,830 L1320,830" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1270" y="822" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">33</text>
+<rect x="1320" y="790" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1415.0" y="818" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">sum1</text>
+<text x="1415.0" y="838" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [32:0]</text>
+<path d="M1406.0,870 L1415.0,859 L1424.0,870" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="1415" y="776" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: valid_stage1</text>
+<path d="M1415,780 L1415,789" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M1510,470 L1570,470 L1570,625 L1620,625" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<path d="M1510,830 L1570,830 L1570,675 L1620,675" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<rect x="1620" y="580" width="200" height="140" fill="#111829" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1720.0" y="608" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">ADD 2</text>
+<text x="1720.0" y="628" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">sum0 + sum1</text>
+<text x="1632" y="647" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">33b + 33b</text>
+<text x="1632" y="665" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">sign-extended</text>
+<text x="1632" y="683" font-size="13" fill="#8b95ab" text-anchor="start" font-weight="normal">into 40b</text>
+<path d="M1820,650 L1900,650" fill="none" stroke="#e8ecf4" stroke-width="1.7" marker-end="url(#aw)" stroke-linejoin="round"/>
+<text x="1860" y="642" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">40</text>
+<rect x="1900" y="610" width="190" height="80" fill="#162038" stroke="#e8ecf4" stroke-width="1.8"/>
+<text x="1995.0" y="638" font-size="18" fill="#e8ecf4" text-anchor="middle" font-weight="bold">result</text>
+<text x="1995.0" y="658" font-size="13" fill="#8b95ab" text-anchor="middle" font-weight="normal">reg signed [39:0]</text>
+<path d="M1986.0,690 L1995.0,679 L2004.0,690" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="1995" y="596" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">en: valid_stage2</text>
+<path d="M1995,600 L1995,609" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M2090,650 L2200,650" fill="none" stroke="#e8ecf4" stroke-width="3.2" marker-end="url(#aw)" stroke-linejoin="round"/>
+<polygon points="2214,635 2480,635 2480,665 2214,665 2200,650.0" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="2340.0" y="655.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">result[39:0]  signed</text>
+<text x="2340" y="690" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">-&gt; mac_result (mac_mmio / tinyml_accelerator)</text>
+<rect x="60" y="1010" width="2440" height="150" fill="none" stroke="#5b667d" stroke-width="1.6" stroke-dasharray="14 7" rx="6"/>
+<text x="74" y="1034" font-size="16" fill="#8b95ab" text-anchor="start" font-weight="bold">VALID / STATUS CHAIN  (clock-enable + handshake)</text>
+<polygon points="80,1068 266,1068 280,1083.0 266,1098 80,1098" fill="#0a0e19" stroke="#e8ecf4" stroke-width="1.5"/>
+<text x="180.0" y="1088.0" font-size="14" fill="#e8ecf4" text-anchor="middle" font-weight="normal">start</text>
+<path d="M280,1083 L730,1083" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<rect x="730" y="1055" width="190" height="56" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="825.0" y="1083" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold">valid_stage1</text>
+<path d="M816.0,1111 L825.0,1100 L834.0,1111" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M920,1083 L1320,1083" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1120" y="1075" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">valid_stage1</text>
+<rect x="1320" y="1055" width="190" height="56" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="1415.0" y="1083" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold">valid_stage2</text>
+<path d="M1406.0,1111 L1415.0,1100 L1424.0,1111" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M1510,1083 L1900,1083" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="1700" y="1075" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">valid_stage2</text>
+<rect x="1900" y="1055" width="190" height="56" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="1995.0" y="1083" font-size="16" fill="#e8ecf4" text-anchor="middle" font-weight="bold">valid_stage3</text>
+<path d="M1986.0,1111 L1995.0,1100 L2004.0,1111" fill="none" stroke="#e8ecf4" stroke-width="1.5"/>
+<path d="M2090,1083 L2150,1083" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<rect x="2150" y="1040" width="210" height="90" fill="#10192e" stroke="#6f93ff" stroke-width="1.8"/>
+<text x="2255.0" y="1068" font-size="15" fill="#e8ecf4" text-anchor="middle" font-weight="bold">STATUS REGS</text>
+<text x="2255.0" y="1085" font-size="12" fill="#8b95ab" text-anchor="middle" font-weight="normal">busy, done (regs)</text>
+<text x="2162" y="1103" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">busy&lt;=1 on start</text>
+<text x="2162" y="1120" font-size="12" fill="#8b95ab" text-anchor="start" font-weight="normal">busy&lt;=0, done&lt;=1</text>
+<path d="M2360,1070 L2410,1070" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<path d="M2360,1110 L2410,1110" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<polygon points="2424,1055 2490,1055 2490,1085 2424,1085 2410,1070.0" fill="#0a0e19" stroke="#6f93ff" stroke-width="1.5"/>
+<text x="2450.0" y="1075.0" font-size="14" fill="#6f93ff" text-anchor="middle" font-weight="normal">busy</text>
+<polygon points="2424,1095 2490,1095 2490,1125 2424,1125 2410,1110.0" fill="#0a0e19" stroke="#6f93ff" stroke-width="1.5"/>
+<text x="2450.0" y="1115.0" font-size="14" fill="#6f93ff" text-anchor="middle" font-weight="normal">done</text>
+<text x="2255" y="1034" font-size="13" fill="#6f93ff" text-anchor="middle" font-weight="normal">start</text>
+<path d="M2255,1038 L2255,1040" fill="none" stroke="#6f93ff" stroke-width="1.5" stroke-dasharray="7 5" marker-end="url(#ab)" stroke-linejoin="round"/>
+<text x="70" y="1182" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">clk -&gt; every register   |   reset (synchronous, active-high) clears all registers, valid flags, busy, done</text>
+<rect x="60" y="1200" width="1180" height="200" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="78" y="1226" font-size="15" fill="#e8ecf4" text-anchor="start" font-weight="bold">PIPELINE TIMING  (derived from RTL; edge k0 = clock edge that samples start=1)</text>
+<text x="78" y="1254" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">k0 : product0..3 &lt;= Ai*Bi ; valid_stage1 &lt;= 1 ; busy &lt;= 1</text>
+<text x="78" y="1279" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">k1 : sum0 &lt;= p0+p1 , sum1 &lt;= p2+p3 ; valid_stage2 &lt;= 1</text>
+<text x="78" y="1304" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">k2 : result &lt;= sum0+sum1 (valid after this edge) ; valid_stage3 &lt;= 1</text>
+<text x="78" y="1329" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">k3 : done &lt;= 1 (one-cycle pulse) ; busy &lt;= 0</text>
+<text x="78" y="1354" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">Latency: result registered after 3 edges, done visible after the 4th edge.</text>
+<text x="78" y="1379" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">Registers are enable-gated: they hold (not clear) when their enable is low.</text>
+<rect x="1260" y="1200" width="1240" height="200" fill="#0a0e19" stroke="#5b667d" stroke-width="1.3" stroke-dasharray="7 5"/>
+<text x="1278" y="1226" font-size="15" fill="#e8ecf4" text-anchor="start" font-weight="bold">NOTES (RTL-verified)</text>
+<text x="1278" y="1254" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">1. No accumulator feedback inside mac_pipelined: result = A0*B0 + A1*B1 + A2*B2 + A3*B3 for ONE start.</text>
+<text x="1278" y="1279" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">   Accumulation across the two 4-wide halves is done outside, in tinyml_accelerator (partial_sum).</text>
+<text x="1278" y="1304" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">2. Datapath has no stall logic and could take a start every cycle (II=1 structurally), but both</text>
+<text x="1278" y="1329" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">   wrappers issue one operation at a time (mac_mmio gates start with !mac_busy; accelerator waits for done).</text>
+<text x="1278" y="1354" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">3. busy is cleared by any valid_stage3, so back-to-back issue would not be tracked by busy/done.</text>
+<text x="1278" y="1379" font-size="14" fill="#8b95ab" text-anchor="start" font-weight="normal">4. Widths: 16b operands -&gt; 32b products -&gt; 33b sums -&gt; 40b result (sign-extended).</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3ZGY1YThhMy1kYTY1LTQ0YmUtYTdjZC05YjAzM2ExY2QxZjMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHrbQZ97VmymoKpW4DsyUk0AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMTRhNjA0Zi04ZGVlLTQwMGEtYjExMC0xNmRlOTQwNTNjNjBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYDGIcrQs12vl1kn6g9+7ugAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAeneEpGMZLgixiIsGcy/zWWUcC+0cjwpl8WkYYV+rPukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaMJ4NH/v+vYOy/7vG4C1HrgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIO50YCG6EM8bjGuVXvVSRwloyD7179ItD4AD/WOnNH09ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GWNIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdkZjVhOGEzLWRhNjUtNDRiZS1hN2NkLTliMDMzYTFjZDFmMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFmYTZiZDYxLTc2ZTAtNGVmOS1hMWM2LWMzODY0NTdmOTA4MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAB6d4SkYxkuCLGIiwZzL/NZZRwL7RyPCmXxaRhhX6s+6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggX/NdZXc+RQ4FaI28wbcaxPBYmrlpojdOzJ5md7m2FJCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvpbBwvlBhDblZA7ldLwl+G/kSILak11ichN/wc/lTBp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMudYUZsHF/w1/8UCOxq+XJpr0X2MjFruXtkM/1+oY3xRCkueqzOOyG30xhm08Xx0d7mATUCMmfq2ucL3gJ1nSU=</c2pa:manifest></metadata></svg>
