@@ -201,7 +201,7 @@ The RV-TMAC design was deployed on the PYNQ-Z2 FPGA development board.
 
 ### Hardware Setup
 
-![RV-TMAC Hardware Setup](images/hardware/hardware_setup.jpg)
+<img width="574" height="633" alt="image" src="https://github.com/user-attachments/assets/a82533cb-7842-4dc0-af8b-bd9321ebaab8" />
 
 ## 8. Functional Verification
 
