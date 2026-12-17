@@ -197,9 +197,7 @@ The processor writes the input features, initiates inference, polls the accelera
 
 The RV-TMAC design was deployed on the PYNQ-Z2 FPGA development board.
 
-### FPGA Development Board
-
-![PYNQ-Z2 Board](images/hardware/pynq_z2_board.jpg)
+<img width="576" height="768" alt="image" src="https://github.com/user-attachments/assets/05b31787-2078-4e2a-bccb-e06537149044" />
 
 ### Hardware Setup
 
