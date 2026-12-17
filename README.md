@@ -33,6 +33,11 @@ The design demonstrates how a processor and a specialized accelerator can work t
 
 ## 3. System Architecture
 
+### System Architecture Diagram
+
+![RV-TMAC System Architecture](images/architecture/system_architecture.png)
+
+
 The architecture consists of three primary computational components:
 
 1. RISC-V Processor
@@ -64,6 +69,10 @@ riscv_tinyml_fpga_top
                         |
                         +-- mac_pipelined
 ```
+
+### RISC-V CPU Architecture
+
+![RISC-V CPU Architecture](images/architecture/cpu_architecture.png)
 
 ### Processing Flow
 
@@ -116,6 +125,15 @@ The neural network uses trained or predefined fixed-point parameters stored in m
 The current implementation uses demonstration weights for functional verification.
 
 ## 5. Pipelined MAC Architecture
+
+### TinyML Accelerator Architecture
+
+![TinyML Accelerator](images/architecture/tinyml_accelerator.png)
+
+### Four-Lane Pipelined MAC Architecture
+
+![Pipelined MAC](images/architecture/mac_pipeline.png)
+
 
 The Multiply-Accumulate engine is designed to accelerate the arithmetic operations required by the neural network.
 
@@ -174,6 +192,18 @@ The processor writes the input features, initiates inference, polls the accelera
 | Design Tool | AMD Vivado 2024.1 |
 | Operating Frequency | 125 MHz |
 | Debugging | Integrated Logic Analyzer (ILA) |
+
+## Hardware Demonstration
+
+The RV-TMAC design was deployed on the PYNQ-Z2 FPGA development board.
+
+### FPGA Development Board
+
+![PYNQ-Z2 Board](images/hardware/pynq_z2_board.jpg)
+
+### Hardware Setup
+
+![RV-TMAC Hardware Setup](images/hardware/hardware_setup.jpg)
 
 ## 8. Functional Verification
 
