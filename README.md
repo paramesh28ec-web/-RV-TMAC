@@ -288,10 +288,6 @@ RV-TMAC/
 │
 ├── weights/
 │
-├── software/
-│   ├── instruction_rom/
-│   └── reference_model/
-│
 ├── implementation/
 │   ├── utilization/
 │   ├── timing/
@@ -302,10 +298,7 @@ RV-TMAC/
 │   ├── simulation/
 │   ├── hardware/
 │   └── vivado/
-│
-└── scripts/
-    ├── simulation/
-    └── verification/
+
 ```
 
 ## 11. Future Improvements
